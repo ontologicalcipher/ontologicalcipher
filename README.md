@@ -19,7 +19,7 @@ My interests include artificial intelligence, data infrastructure, automation, a
 
 ```text
 USER     ontologicalcipher
-FOCUS    Software / Systems / AI / Astronomy
+FOCUS    Software / Systems / AI 
 METHOD   Explore -> Build -> Test -> Improve
 ```
 
@@ -86,23 +86,3 @@ Python · JavaScript · HTML · CSS · SQL
 
 Git · GitHub · Linux · Termux · Flask · Node.js · SQLite
 
-**Interests**
-
-AI systems · Automation · Data engineering · Computational astronomy
-
-## `> principles`
-
-- Understand the mechanism, not just the interface.
-- Build, test, and improve real systems.
-- Separate scientific evidence from hypotheses.
-- Learn through experimentation.
-
----
-
-<div align="center">
-
-**CURIOSITY IS THE INPUT.**
-
-**ENGINEERING IS THE PROCESS.**
-
-</div>
