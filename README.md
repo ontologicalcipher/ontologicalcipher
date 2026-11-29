@@ -1,88 +1,84 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:050505,55:17130b,100:C9A34A&height=210&section=header&text=ONTOLOGICAL%20CIPHER&fontSize=34&fontColor=ffffff&fontAlignY=38&desc=Engineering%20systems.%20Exploring%20intelligence.&descAlignY=60&descSize=14" width="100%" alt="Ontological Cipher" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:030405,45:101114,100:C9A34A&height=220&section=header&text=ONTOLOGICAL%20CIPHER&fontSize=36&fontColor=F4F4F4&fontAlignY=38&desc=SYSTEMS%20%E2%80%A2%20SOFTWARE%20%E2%80%A2%20INTELLIGENCE&descAlignY=59&descSize=13" width="100%" />
+<br>
 
-**COMPUTER SCIENCE · SYSTEMS · AI · RESEARCH**
+# O N T O L O G I C A L  ㅤ  C I P H E R
 
-[Repositories](https://github.com/ontologicalcipher?tab=repositories) · [GitHub Activity](https://github.com/ontologicalcipher?tab=overview)
+**engineering and exploration**
+
+[INDEX](https://ontologicalcipher.github.io/#home) · [Repositories](https://github.com/ontologicalcipher?tab=repositories) · [GitHub](https://github.com/ontologicalcipher)
 
 </div>
 
 ---
 
-## `> whoami`
+## ABOUT
 
-I build software to understand how systems work.
+I build software to understand, design, and engineer complex systems.
 
-My interests include artificial intelligence, data infrastructure, automation, and computational astronomy.
+My interests span artificial intelligence, software architecture, data infrastructure, automation, and computational research.
 
-```text
-USER     ontologicalcipher
-FOCUS    Software / Systems / AI 
-METHOD   Explore -> Build -> Test -> Improve
-```
+---
 
-## `> projects`
+## PROJECTS
 
-<table>
-<tr>
-<td width="50%" valign="top">
+<div align="center">
 
-### [TraceKit](https://github.com/ontologicalcipher/tracekit)
+| Repository | |
+|:--|:--|
+| [TRACEKIT](https://github.com/ontologicalcipher/tracekit) | Public-data discovery |
+| [ONSTAR](https://github.com/ontologicalcipher/onstar) | Stellar exploration |
+| [CORE DIRECTORY](https://github.com/ontologicalcipher/core-directory) | Information indexing |
+| [STELLAR SCALING MODEL](https://github.com/ontologicalcipher/stellar-scaling-model) | Computational research |
+| [NIPHER](https://github.com/ontologicalcipher/nipher-) | Python development |
+| [DORY](https://github.com/ontologicalcipher/Dory) | AI development |
+| [LEARNING](https://github.com/ontologicalcipher/learning) | Programming experiments |
+| [RED-MEDIA](https://github.com/ontologicalcipher/RED-MEDIA) | Media project |
+| [INDEX.HTML](https://github.com/ontologicalcipher/index.html) | Repository |
+| [ONTOLOGICAL CIPHER WEBSITE](https://github.com/ontologicalcipher/ontologicalcipher.github.io) | Website source |
+| [ONTOLOGICAL CIPHER](https://github.com/ontologicalcipher/ontologicalcipher) | Profile and identity |
 
-OSINT workflows and public-data discovery.
+</div>
 
-</td>
-<td width="50%" valign="top">
+---
 
-### [ONSTAR](https://github.com/ontologicalcipher/onstar)
+## TECHNOLOGY
 
-Stellar data visualization and exploration.
+<div align="center">
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+![Python](https://img.shields.io/badge/Python-0B0B0C?style=for-the-badge&logo=python&logoColor=C9A34A)
+![JavaScript](https://img.shields.io/badge/JavaScript-0B0B0C?style=for-the-badge&logo=javascript&logoColor=C9A34A)
+![HTML](https://img.shields.io/badge/HTML-0B0B0C?style=for-the-badge&logo=html5&logoColor=C9A34A)
+![CSS](https://img.shields.io/badge/CSS-0B0B0C?style=for-the-badge&logo=css3&logoColor=C9A34A)
+![SQL](https://img.shields.io/badge/SQL-0B0B0C?style=for-the-badge&logo=sqlite&logoColor=C9A34A)
+![Linux](https://img.shields.io/badge/Linux-0B0B0C?style=for-the-badge&logo=linux&logoColor=C9A34A)
+![Git](https://img.shields.io/badge/Git-0B0B0C?style=for-the-badge&logo=git&logoColor=C9A34A)
+![Flask](https://img.shields.io/badge/Flask-0B0B0C?style=for-the-badge&logo=flask&logoColor=C9A34A)
+![Node.js](https://img.shields.io/badge/Node.js-0B0B0C?style=for-the-badge&logo=nodedotjs&logoColor=C9A34A)
+![Termux](https://img.shields.io/badge/Termux-0B0B0C?style=for-the-badge&logo=android&logoColor=C9A34A)
 
-### [Core Directory](https://github.com/ontologicalcipher/core-directory)
+</div>
 
-Structured information indexing and retrieval.
+---
 
-</td>
-<td width="50%" valign="top">
+## GITHUB ACTIVITY
 
-### [Stellar Scaling Model](https://github.com/ontologicalcipher/stellar-scaling-model)
+<div align="center">
 
-Exploratory computational research into stellar distance scaling.
+<img src="https://github-readme-stats.vercel.app/api?username=ontologicalcipher&show_icons=true&hide_border=true&bg_color=050607&title_color=C9A34A&text_color=E8E8E8&icon_color=C9A34A" width="49%" />
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ontologicalcipher&layout=compact&hide_border=true&bg_color=050607&title_color=C9A34A&text_color=E8E8E8" width="49%" />
 
-### [Nipher](https://github.com/ontologicalcipher/nipher-)
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=ontologicalcipher&bg_color=050607&color=E8E8E8&line=C9A34A&point=FFFFFF&area=true&hide_border=true" width="100%" />
 
-Python development and experiments.
+</div>
 
-</td>
-<td width="50%" valign="top">
+---
 
-### [Learning](https://github.com/ontologicalcipher/learning)
+<div align="center">
 
-Programming practice and experiments.
+<img src="https://capsule-render.vercel.app/api?type=soft&color=0:050607,100:17130B&height=90&section=footer&text=INDEPENDENT%20THOUGHT.%20ENGINEERED%20SYSTEMS.&fontSize=14&fontColor=C9A34A" width="100%" />
 
-</td>
-</tr>
-</table>
-
-## `> toolkit`
-
-**Languages**
-
-Python · JavaScript · HTML · CSS · SQL
-
-**Tools**
-
-Git · GitHub · Linux · Termux · Flask · Node.js · SQLite
-
+</div>
