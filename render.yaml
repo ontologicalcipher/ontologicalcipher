@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: ontological-cipher
-    runtime: node
-    plan: free
-    buildCommand: "echo no build"
-    startCommand: node server.js
-    healthCheckPath: /api/health
