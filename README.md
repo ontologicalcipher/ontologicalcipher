@@ -6,9 +6,9 @@
 
 # O N T O L O G I C A L  ㅤ  C I P H E R
 
-**engineering and exploration**
+**Engineering and Exploration**
 
-[INDEX](https://ontologicalcipher.github.io/#home) · [Repositories](https://github.com/ontologicalcipher?tab=repositories) · [GitHub](https://github.com/ontologicalcipher)
+[Website](https://ontologicalcipher.github.io/#home) · [Repositories](https://github.com/ontologicalcipher?tab=repositories) · [GitHub](https://github.com/ontologicalcipher)
 
 </div>
 
@@ -44,7 +44,7 @@ My interests span artificial intelligence, software architecture, data infrastru
 
 ---
 
-## TECHNOLOGY
+## LANGUAGES
 
 <div align="center">
 
