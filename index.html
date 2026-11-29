@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONTOLOGICAL CIPHER</title>
+
+<style>
+:root {
+  --bg: #050607;
+  --text: #eceef0;
+  --muted: #a2a6ad;
+  --gold: #d5ad50;
+  --line: rgba(220,225,230,.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* BACKGROUND */
+
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 12%,
+      #17191c 0,
+      #090a0c 36%,
+      #030405 75%);
+}
+
+.site-bg:before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background:
+    linear-gradient(115deg,
+      transparent 20%,
+      rgba(255,255,255,.025) 48%,
+      transparent 62%),
+    radial-gradient(ellipse at 50% 75%,
+      rgba(198,158,68,.07),
+      transparent 35%);
+  animation: ambient 18s ease-in-out infinite alternate;
+}
+
+.site-bg:after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  height: 42vh;
+  bottom: 41%;
+  background:
+    linear-gradient(180deg,
+      transparent,
+      rgba(0,0,0,.5)),
+    url("assets/lunar-horizon.jpg") center 55%/cover;
+  opacity: .42;
+  filter: grayscale(1) contrast(1.2);
+  mask-image: linear-gradient(
+    transparent,
+    #000 20%,
+    #000 70%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+#stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .7;
+}
+
+.orbit {
+  position: absolute;
+  width: min(72vw,780px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(220,220,220,.12);
+  border-radius: 50%;
+  left: 50%;
+  top: -34vw;
+  transform: translateX(-50%);
+  animation: orbit 90s linear infinite;
+}
+
+.orbit:before,
+.orbit:after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(210,170,75,.1);
+  border-radius: 50%;
+  inset: 12%;
+}
+
+.orbit:after {
+  inset: 27%;
+  border-color: rgba(255,255,255,.08);
+}
+
+.wrap {
+  width: min(1080px,calc(100% - 42px));
+  margin: auto;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 610px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 70px 0 90px;
+}
+
+.hero-inner {
+  width: 100%;
+}
+
+.logo-mark {
+  width: 190px;
+  height: 145px;
+  margin: 0 auto 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  filter: drop-shadow(0 0 15px rgba(213,173,80,.12));
+  transition: .35s;
+}
+
+.logo-mark:hover {
+  filter: drop-shadow(0 0 24px rgba(213,173,80,.38));
+  transform: translateY(-3px);
+}
+
+.logo-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.logo-mark .slash {
+  stroke: var(--gold);
+  stroke-width: 1.1;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: draw 2s .3s ease forwards;
+}
+
+.logo-mark .flare {
+  fill: var(--gold);
+  filter: drop-shadow(0 0 8px var(--gold));
+  animation: pulse 3s infinite;
+}
+
+.wordmark {
+  font-size: clamp(25px,5vw,49px);
+  font-weight: 500;
+  letter-spacing: .24em;
+  line-height: 1.2;
+  margin: 15px 0 18px;
+  text-indent: .24em;
+}
+
+.kicker {
+  font-size: 12px;
+  letter-spacing: .38em;
+  color: #d6d8db;
+  text-transform: uppercase;
+}
+
+.goldline {
+  display: inline-block;
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin: 0 18px;
+}
+
+.tagline {
+  color: #c7c9cd;
+  font-family: Georgia,serif;
+  font-style: italic;
+  font-size: 17px;
+  margin: 18px 0 26px;
+}
+
+/* BUTTONS */
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.link-btn {
+  border: 1px solid rgba(220,225,230,.25);
+  border-radius: 10px;
+  padding: 10px 24px;
+  min-width: 180px;
+  background: rgba(5,6,7,.42);
+  transition: .25s;
+}
+
+.link-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  background: rgba(213,173,80,.07);
+}
+
+.link-btn span {
+  color: var(--gold);
+  margin-right: 9px;
+}
+
+/* SECTIONS */
+
+.section {
+  padding: 34px 0 26px;
+}
+
+.section-title {
+  font-size: 15px;
+  letter-spacing: .28em;
+  font-weight: 650;
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.section-title:before {
+  content: "";
+  width: 3px;
+  height: 22px;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(213,173,80,.25);
+}
+
+.about-copy {
+  max-width: 780px;
+  color: #c6c9ce;
+  margin-left: 24px;
+}
+
+.method {
+  display: inline-block;
+  border: 1px solid rgba(213,173,80,.55);
+  border-radius: 8px;
+  padding: 4px 14px;
+  color: var(--gold);
+  font-style: italic;
+  margin: 8px 0 0 24px;
+  background: rgba(213,173,80,.035);
+}
+
+/* PROJECTS */
+
+.projects {
+  border-top: 1px solid var(--line);
+  margin-left: 24px;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 1.05fr 1.7fr 24px;
+  gap: 20px;
+  align-items: center;
+  padding: 15px 12px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  transition: .25s;
+}
+
+.project:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transition: transform .25s;
+}
+
+.project:hover {
+  background: rgba(255,255,255,.035);
+  padding-left: 19px;
+}
+
+.project:hover:before {
+  transform: scaleY(1);
+}
+
+.project-name {
+  font-weight: 600;
+}
+
+.project-desc {
+  color: #b6bac0;
+  font-size: 14px;
+}
+
+.project-arrow {
+  color: var(--gold);
+  opacity: .55;
+  transition: .2s;
+}
+
+.project:hover .project-arrow {
+  opacity: 1;
+  transform: translate(3px,-3px);
+}
+
+/* TECHNOLOGIES */
+
+.stack {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin: 0 auto;
+  max-width: 850px;
+}
+
+.tech {
+  border: 1px solid rgba(220,225,230,.18);
+  background: rgba(10,11,13,.58);
+  border-radius: 9px;
+  padding: 8px 16px;
+  color: #d8dade;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.tech:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 60px 0 34px;
+  text-align: center;
+  color: #c6c8cc;
+  font-size: 10px;
+  letter-spacing: .34em;
+}
+
+.footer .star {
+  color: var(--gold);
+  font-size: 22px;
+  display: block;
+  margin-bottom: 15px;
+  animation: pulse 3s infinite;
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(213,173,80,.07),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+  transform: translate(-50%,-50%);
+}
+
+/* ANIMATIONS */
+
+@keyframes ambient {
+  to {
+    transform: translate3d(2%,-1%,0) scale(1.03);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse {
+  0%,100% { opacity: .65; }
+  50% { opacity: 1; }
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+  .hero {
+    min-height: 540px;
+    padding: 60px 0;
+  }
+
+  .logo-mark {
+    width: 150px;
+    height: 115px;
+  }
+
+  .wordmark {
+    letter-spacing: .12em;
+    text-indent: .12em;
+  }
+
+  .kicker {
+    letter-spacing: .18em;
+    font-size: 10px;
+  }
+
+  .kicker .goldline {
+    width: 20px;
+    margin: 0 7px;
+  }
+
+  .tagline {
+    font-size: 15px;
+  }
+
+  .project {
+    grid-template-columns: 1fr 22px;
+    gap: 3px;
+    padding: 13px 8px;
+  }
+
+  .project-desc {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 13px;
+  }
+
+  .project-arrow {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+
+  .about-copy,
+  .method {
+    margin-left: 0;
+  }
+
+  .projects {
+    margin-left: 0;
+  }
+
+  .section-title {
+    letter-spacing: .2em;
+  }
+
+  .tech {
+    padding: 7px 11px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation: none!important;
+    transition: none!important;
+    scroll-behavior: auto!important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="site-bg">
+  <canvas id="stars"></canvas>
+  <div class="orbit"></div>
+</div>
+
+<div class="cursor-glow" id="glow"></div>
+
+<header class="hero wrap">
+  <div class="hero-inner">
+
+    <a class="logo-mark" href="#top" id="top">
+      <svg viewBox="0 0 200 150">
+        <defs>
+          <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#fff"/>
+            <stop offset=".55" stop-color="#bfc2c7"/>
+            <stop offset="1" stop-color="#55585e"/>
+          </linearGradient>
+        </defs>
+
+        <path d="M91 28 A48 48 0 1 0 91 122"
+          fill="none" stroke="url(#silver)" stroke-width="5"
+          stroke-linecap="round"/>
+
+        <path d="M113 48 A42 42 0 1 1 113 108"
+          fill="none" stroke="url(#silver)" stroke-width="4"
+          stroke-linecap="round"/>
+
+        <path class="slash" d="M145 10 L55 140" fill="none"/>
+        <circle class="flare" cx="100" cy="75" r="3.2"/>
+      </svg>
+    </a>
+
+    <h1 class="wordmark">ONTOLOGICAL CIPHER</h1>
+
+    <div class="kicker">
+      <span class="goldline"></span>
+      SYSTEMS · SOFTWARE · INTELLIGENCE
+      <span class="goldline"></span>
+    </div>
+
+    <p class="tagline">
+      Independent engineering and computational exploration.
+    </p>
+
+    <nav class="links">
+      <a class="link-btn"
+        href="https://github.com/ontologicalcipher?tab=repositories">
+        <span>◉</span>Repositories
+      </a>
+
+      <a class="link-btn"
+        href="https://github.com/ontologicalcipher?tab=overview">
+        <span>⌁</span>Activity
+      </a>
+    </nav>
+
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section reveal">
+    <h2 class="section-title">ABOUT</h2>
+
+    <div class="about-copy">
+      I build software to understand, design, and engineer complex systems.<br>
+      Interested in artificial intelligence, software architecture,
+      data infrastructure, automation, and computational research.
+    </div>
+
+    <div class="method">
+      Explore / Build / Test / Improve
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <h2 class="section-title">PROJECTS</h2>
+
+    <div class="projects">
+
+      <a class="project" href="https://github.com/ontologicalcipher/tracekit">
+        <span class="project-name">TraceKit</span>
+        <span class="project-desc">OSINT and public-data discovery.</span>
+        <span class="project-arrow">↗</span>
+      </a>
+
+      <a class="project" href="https://github.com/ontologicalcipher/onstar">
+        <span class="project-name">ONSTAR</span>
+        <span class="project-desc">Stellar data visualization and exploration.</span>
+        <span class="project-arrow">↗</span>
+      </a>
+
+      <a class="project" href="https://github.com/ontologicalcipher/core-directory">
+        <span class="project-name">Core Directory</span>
+        <span class="project-desc">Information indexing and retrieval.</span>
+        <span class="project-arrow">↗</span>
+      </a>
+
+      <a class="project" href="https://github.com/ontologicalcipher/stellar-scaling-model">
+        <span class="project-name">Stellar Scaling Model</span>
+        <span class="project-desc">Computational research into stellar distance scaling.</span>
+        <span class="project-arrow">↗</span>
+      </a>
+
+      <a class="project" href="https://github.com/ontologicalcipher/nipher-">
+        <span class="project-name">Nipher</span>
+        <span class="project-desc">Python development and experiments.</span>
+        <span class="project-arrow">↗</span>
+      </a>
+
+      <a class="project" href="https://github.com/ontologicalcipher/learning">
+        <span class="project-name">Learning</span>
+        <span class="project-desc">Programming practice and experiments.</span>
+        <span class="project-arrow">↗</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <h2 class="section-title">STACK</h2>
+
+    <div class="stack">
+      <span class="tech">Python</span>
+      <span class="tech">JavaScript</span>
+      <span class="tech">HTML</span>
+      <span class="tech">CSS</span>
+      <span class="tech">SQL</span>
+      <span class="tech">Linux</span>
+      <span class="tech">Git</span>
+      <span class="tech">GitHub</span>
+      <span class="tech">Flask</span>
+      <span class="tech">Node.js</span>
+      <span class="tech">SQLite</span>
+      <span class="tech">Termux</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer wrap reveal">
+  <span class="star">✦</span>
+  INDEPENDENT THOUGHT. ENGINEERED SYSTEMS.
+</footer>
+
+<script>
+(() => {
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+
+  let w, h, stars = [];
+
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  function resize() {
+    w = canvas.width = window.innerWidth * devicePixelRatio;
+    h = canvas.height = window.innerHeight * devicePixelRatio;
+
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+
+    stars = Array.from({
+      length: Math.min(150, Math.floor(window.innerWidth / 7))
+    }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.2 * devicePixelRatio,
+      a: .2 + Math.random() * .65,
+      s: .08 + Math.random() * .24
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (const p of stars) {
+      ctx.fillStyle = `rgba(225,226,230,${p.a})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (!reduceMotion) {
+        p.y -= p.s * devicePixelRatio;
+        if (p.y < 0) p.y = h;
+      }
+    }
+
+    if (!reduceMotion) {
+      requestAnimationFrame(draw);
+    }
+  }
+
+  resize();
+  draw();
+
+  window.addEventListener('resize', () => {
+    resize();
+    if (reduceMotion) draw();
+  });
+
+  /* SCROLL REVEAL */
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: .12 });
+
+  document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+  });
+
+  /* GOLD CURSOR LIGHT */
+
+  const glow = document.getElementById('glow');
+
+  window.addEventListener('pointermove', event => {
+    glow.style.left = event.clientX + 'px';
+    glow.style.top = event.clientY + 'px';
+  }, { passive: true });
+
+})();
+</script>
+
+</body>
+</html>
