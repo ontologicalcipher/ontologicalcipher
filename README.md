@@ -71,7 +71,6 @@ My interests span artificial intelligence, software architecture, data infrastru
 
 <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ontologicalcipher&layout=compact&hide_border=true&bg_color=050607&title_color=C9A34A&text_color=E8E8E8" width="49%" />
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=ontologicalcipher&bg_color=050607&color=E8E8E8&line=C9A34A&point=FFFFFF&area=true&hide_border=true" width="100%" />
 
 </div>
 
